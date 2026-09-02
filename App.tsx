@@ -1,15 +1,7 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import Login from './src/pages/login';
+import Produto from "./src/pages/sistema";
 
 export default function App() {
   return (
-    
-    <Login/>
-
+    <Produto />
   );
 }
-
-const styles = StyleSheet.create({
-  
-});
