@@ -1,7 +1,5 @@
-import Produto from "./src/pages/sistema";
+import StackRoutes from "./src/routes/StackRoutes";
 
 export default function App() {
-  return (
-    <Produto />
-  );
+  return <StackRoutes />;
 }
