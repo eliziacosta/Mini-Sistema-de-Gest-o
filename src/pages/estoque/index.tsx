@@ -1,3 +1,4 @@
+
 import React from "react";
 
 import {
@@ -8,17 +9,17 @@ import {
 
 import { MaterialIcons } from "@expo/vector-icons";
 
-import { listarProdutos, verificarStatus } from "../../controllers/estoqueController";
+import { verificarStatus } from "../../controllers/estoqueController";
+import { useEstoque } from "../../context/EstoqueContext";
 
 import { style } from "./styles";
 
 export default function Estoque() {
-  const listaProdutos = listarProdutos();
+  const { produtos } = useEstoque();
 
   return (
     <ScrollView style={style.container}>
       <View style={style.content}>
-
         <View style={style.header}>
           <View style={style.headerIcon}>
             <MaterialIcons
@@ -37,7 +38,6 @@ export default function Estoque() {
           </Text>
         </View>
 
-        {/* Resumo do estoque */}
         <View style={style.summary}>
           <View style={style.summaryItem}>
             <MaterialIcons
@@ -47,7 +47,7 @@ export default function Estoque() {
             />
 
             <Text style={style.summaryNumber}>
-              {listaProdutos.length}
+              {produtos.length}
             </Text>
 
             <Text style={style.summaryLabel}>
@@ -65,7 +65,7 @@ export default function Estoque() {
             />
 
             <Text style={style.summaryNumber}>
-              {listaProdutos.filter(p => p.quantidade <= 5).length}
+              {produtos.filter(p => p.quantidade <= 5).length}
             </Text>
 
             <Text style={style.summaryLabel}>
@@ -78,10 +78,8 @@ export default function Estoque() {
           Produtos cadastrados
         </Text>
 
-        {/* Lista de produtos */}
-        {listaProdutos.map((produto) => {
+        {produtos.map((produto) => {
           const status = verificarStatus(produto.quantidade);
-
           const baixo = status === "Estoque Baixo";
 
           return (
@@ -100,6 +98,10 @@ export default function Estoque() {
               <View style={style.productInfo}>
                 <Text style={style.productName}>
                   {produto.nome}
+                </Text>
+
+                <Text style={style.quantity}>
+                  Preço: R$ {produto.preco.toFixed(2).replace(".", ",")}
                 </Text>
 
                 <Text style={style.quantity}>
@@ -136,6 +138,11 @@ export default function Estoque() {
           );
         })}
 
+        {produtos.length === 0 && (
+          <Text style={style.sectionTitle}>
+            Nenhum produto cadastrado.
+          </Text>
+        )}
       </View>
     </ScrollView>
   );

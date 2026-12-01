@@ -1,5 +1,11 @@
+
 import StackRoutes from "./src/routes/StackRoutes";
+import { EstoqueProvider } from "./src/context/EstoqueContext";
 
 export default function App() {
-  return <StackRoutes />;
+  return (
+    <EstoqueProvider>
+      <StackRoutes />
+    </EstoqueProvider>
+  );
 }
